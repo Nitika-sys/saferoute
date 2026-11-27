@@ -1,0 +1,15 @@
+services:
+  # Single web service — Flask serves the API AND the static frontend,
+  # so everything runs on one URL with no CORS or hardcoded backend URL.
+  - type: web
+    name: saferoute
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python backend/app.py
+    healthCheckPath: /health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false  # Optional. Set manually in the Render dashboard (secret)
+      - key: FLASK_ENV
+        value: production
